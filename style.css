@@ -1,0 +1,114 @@
+/* ── Variables ───────────────────────────── */
+:root {
+  --bg:       #0f1117;
+  --surface:  #1a1d27;
+  --border:   #2a2d3e;
+  --accent:   #c9a84c;
+  --accent2:  #e8c97a;
+  --text:     #e8e6df;
+  --muted:    #7a7a8c;
+  --ok:       #3ecf8e;
+  --err:      #ff6b6b;
+  --radius:   10px;
+  --font:     'Georgia', serif;
+  --mono:     'Courier New', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* ── Login Page ──────────────────────────── */
+.login-body {
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 60% 40%, #1e1a0e 0%, #0f1117 70%);
+}
+
+.login-wrap {
+  width: 100%; max-width: 380px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+
+.login-brand { text-align: center; margin-bottom: 1.8rem; }
+.brand-icon   { font-size: 2rem; color: var(--accent); }
+.login-brand h1 { font-size: 1.9rem; letter-spacing: .04em; color: var(--accent2); margin: .3rem 0 .2rem; }
+.login-brand p  { color: var(--muted); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ── Alerts ──────────────────────────────── */
+.alert {
+  border-radius: 6px; padding: .75rem 1rem;
+  font-size: .88rem; margin-bottom: 1.2rem; border-left: 3px solid;
+}
+.alert-error   { background: rgba(255,107,107,.12); border-color: var(--err); color: var(--err); }
+.alert-success { background: rgba(62,207,142,.12);  border-color: var(--ok);  color: var(--ok); }
+
+/* ── Form ────────────────────────────────── */
+.login-form { display: flex; flex-direction: column; gap: 1.1rem; }
+
+.field { display: flex; flex-direction: column; gap: .4rem; }
+.field label { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+.field input {
+  background: #12151f; border: 1px solid var(--border);
+  border-radius: 6px; color: var(--text); font-family: var(--font);
+  font-size: .95rem; padding: .7rem .9rem;
+  transition: border-color .2s;
+  outline: none;
+}
+.field input:focus { border-color: var(--accent); }
+
+.btn-login {
+  margin-top: .4rem; padding: .8rem;
+  background: var(--accent); color: #0f1117;
+  font-family: var(--font); font-size: .95rem; font-weight: bold;
+  letter-spacing: .05em; border: none; border-radius: 6px;
+  cursor: pointer; transition: background .2s, transform .1s;
+}
+.btn-login:hover  { background: var(--accent2); }
+.btn-login:active { transform: scale(.98); }
+
+.hint { text-align: center; color: var(--muted); font-size: .78rem; margin-top: 1rem; font-family: var(--mono); }
+code  { color: var(--accent); }
+
+/* ── Navbar ──────────────────────────────── */
+.navbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 2rem;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 10;
+}
+.nav-brand { color: var(--accent2); font-size: 1.2rem; letter-spacing: .05em; }
+.nav-user  { display: flex; align-items: center; gap: 1rem; color: var(--muted); font-size: .85rem; }
+
+.btn-logout {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--err); padding: .35rem .85rem; border-radius: 5px;
+  text-decoration: none; font-size: .82rem; transition: background .2s;
+}
+.btn-logout:hover { background: rgba(255,107,107,.12); }
+
+/* ── Dashboard ───────────────────────────── */
+.dash-main { padding: 2rem; max-width: 900px; margin: 0 auto; }
+.section-title { font-size: 1.15rem; color: var(--accent2); margin: 1.5rem 0 .9rem; letter-spacing: .04em; }
+
+/* ── Book Table ──────────────────────────── */
+.book-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.book-table th {
+  text-align: left; padding: .65rem 1rem;
+  background: var(--surface); border-bottom: 2px solid var(--accent);
+  color: var(--muted); text-transform: uppercase; font-size: .75rem; letter-spacing: .08em;
+}
+.book-table td { padding: .7rem 1rem; border-bottom: 1px solid var(--border); }
+.book-table tr:hover td { background: rgba(201,168,76,.05); }
+
+.badge {
+  display: inline-block; padding: .25rem .65rem; border-radius: 20px;
+  font-size: .75rem; font-family: var(--mono); letter-spacing: .04em;
+}
+.badge-ok  { background: rgba(62,207,142,.15);  color: var(--ok); }
+.badge-out { background: rgba(255,107,107,.15); color: var(--err); }
